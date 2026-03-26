@@ -70,20 +70,19 @@ def chat():
 
 
 if __name__ == '__main__':
-    # 检查API密钥
+    # 云平台会提供 PORT 环境变量
+    port = int(os.environ.get('PORT', 5000))
+    
     if not config.api.api_key:
         print("错误: 未设置API密钥")
-        print("请在 config.py 中设置 api_key")
+        print("请在 Render 的环境变量中设置 DEEPSEEK_API_KEY")
     else:
         print("=" * 50)
         print("DeepSeek API 服务已启动")
-        print("访问地址: http://127.0.0.1:5000")
-        print("测试方法: 打开浏览器访问 http://127.0.0.1:5000/health")
         print("=" * 50)
-
-        # 启动Web服务
+        
         app.run(
-            host='0.0.0.0',  # 允许其他电脑访问
-            port=5000,       # 端口号
-            debug=True       # 调试模式
+            host='0.0.0.0',
+            port=port,
+            debug=False  # 生产环境不要用 debug
         )
